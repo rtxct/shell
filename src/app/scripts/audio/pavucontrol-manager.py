@@ -793,9 +793,7 @@ def run_pw_mutation(cmd: str, args: list[str], pw_objects: list[dict[str, Any]] 
         stream_ident, target_ident = args[0], args[1]
         stream_mc = ("Stream/Output/Audio",) if cmd == "move-sink-input" else ("Stream/Input/Audio",)
         target_mc = (
-            ("Audio/Sink", "Audio/Duplex")
-            if cmd == "move-sink-input"
-            else ("Audio/Source", "Audio/Source/Virtual")
+            ("Audio/Sink", "Audio/Duplex") if cmd == "move-sink-input" else ("Audio/Source", "Audio/Source/Virtual")
         )
         stream_node = _resolve_pw_node(stream_ident, stream_mc, objects)
         target_node = _resolve_pw_node(target_ident, target_mc, objects)

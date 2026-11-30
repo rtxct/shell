@@ -62,6 +62,10 @@ if errors:
 PY
 
 # 2. Run qmllint with -I themes -I src/app/components -I src/app/styles -I src/app/modules
+shopt -s nullglob
+NIX_QMLLINTS=(/nix/store/*-qtdeclarative-6*/bin/qmllint)
+shopt -u nullglob
+
 QMLLINT_BIN=""
 for candidate in \
     "${QMLLINT:-}" \
@@ -69,7 +73,7 @@ for candidate in \
     "/usr/lib64/qt6/bin/qmllint" \
     "$(command -v qmllint6 2>/dev/null || true)" \
     "$(command -v qmllint 2>/dev/null || true)" \
-    $(ls -d /nix/store/*-qtdeclarative-6*/bin/qmllint 2>/dev/null || true); do
+    "${NIX_QMLLINTS[@]}"; do
     if [ -n "$candidate" ] && [ -x "$candidate" ]; then
         QMLLINT_BIN="$candidate"
         break
@@ -128,6 +132,10 @@ else
 fi
 
 # 3. Run qmlformat AST/format check
+shopt -s nullglob
+NIX_QMLFORMATS=(/nix/store/*-qtdeclarative-6*/bin/qmlformat)
+shopt -u nullglob
+
 QMLFORMAT_BIN=""
 for candidate in \
     "${QMLFORMAT:-}" \
@@ -135,7 +143,7 @@ for candidate in \
     "/usr/lib64/qt6/bin/qmlformat" \
     "$(command -v qmlformat6 2>/dev/null || true)" \
     "$(command -v qmlformat 2>/dev/null || true)" \
-    $(ls -d /nix/store/*-qtdeclarative-6*/bin/qmlformat 2>/dev/null || true); do
+    "${NIX_QMLFORMATS[@]}"; do
     if [ -n "$candidate" ] && [ -x "$candidate" ]; then
         QMLFORMAT_BIN="$candidate"
         break

@@ -6,6 +6,10 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/../../../.." && pwd)"
 
 # Locate Qt6 qmltestrunner (Arch Linux /usr/bin/qmltestrunner is symlinked to qt5; Qt6 lives in /usr/lib/qt6/bin/qmltestrunner;
 # on NixOS, qtdeclarative lives in /nix/store/*-qtdeclarative-*/bin/qmltestrunner and quickshell wrapper embeds QT_PLUGIN_PATH & NIXPKGS_QT6_QML_IMPORT_PATH)
+shopt -s nullglob
+NIX_QMLTESTRUNNERS=(/nix/store/*-qtdeclarative-6*/bin/qmltestrunner)
+shopt -u nullglob
+
 QMLTESTRUNNER=""
 for candidate in \
     "${QMLTESTRUNNER_BIN:-}" \
@@ -13,7 +17,7 @@ for candidate in \
     "/usr/lib64/qt6/bin/qmltestrunner" \
     "$(command -v qmltestrunner6 2>/dev/null || true)" \
     "$(command -v qmltestrunner 2>/dev/null || true)" \
-    $(ls -d /nix/store/*-qtdeclarative-6*/bin/qmltestrunner 2>/dev/null || true); do
+    "${NIX_QMLTESTRUNNERS[@]}"; do
     if [ -n "$candidate" ] && [ -x "$candidate" ]; then
         QMLTESTRUNNER="$candidate"
         break
