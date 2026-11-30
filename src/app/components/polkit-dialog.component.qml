@@ -323,8 +323,8 @@ Item {
             // ── Shield / Lock Icon Badge ──
             Rectangle {
                 Layout.alignment: Qt.AlignHCenter
-                width: PolkitAgentStyle.iconBadgeSize
-                height: PolkitAgentStyle.iconBadgeSize
+                implicitWidth: PolkitAgentStyle.iconBadgeSize
+                implicitHeight: PolkitAgentStyle.iconBadgeSize
                 radius: PolkitAgentStyle.iconBadgeRadius
                 color: PolkitAgentStyle.iconBadgeBg
                 border.width: 1
@@ -373,7 +373,7 @@ Item {
             Rectangle {
                 id: identityPill
                 Layout.fillWidth: true
-                height: PolkitAgentStyle.identityHeight
+                implicitHeight: PolkitAgentStyle.identityHeight
                 radius: PolkitAgentStyle.identityRadius
                 color: (identityMa.containsMouse && root.hasMultipleIdentities) ? PolkitAgentStyle.identityHoverBg : PolkitAgentStyle.identityBg
                 border.width: 1
@@ -440,7 +440,7 @@ Item {
             Rectangle {
                 id: inputBox
                 Layout.fillWidth: true
-                height: PolkitAgentStyle.inputHeight
+                implicitHeight: PolkitAgentStyle.inputHeight
                 radius: PolkitAgentStyle.inputRadius
                 color: PolkitAgentStyle.inputBg
                 opacity: root.isAuthenticating ? 0.55 : 1.0
@@ -548,7 +548,7 @@ Item {
                 Rectangle {
                     id: cancelBtn
                     Layout.fillWidth: true
-                    height: PolkitAgentStyle.buttonHeight
+                    implicitHeight: PolkitAgentStyle.buttonHeight
                     radius: PolkitAgentStyle.buttonRadius
                     color: cancelMa.pressed
                         ? PolkitAgentStyle.cancelBtnPressedBg
@@ -577,7 +577,7 @@ Item {
                 Rectangle {
                     id: authBtn
                     Layout.fillWidth: true
-                    height: PolkitAgentStyle.buttonHeight
+                    implicitHeight: PolkitAgentStyle.buttonHeight
                     radius: PolkitAgentStyle.buttonRadius
                     color: !root.canSubmit
                         ? PolkitAgentStyle.authBtnDisabledBg

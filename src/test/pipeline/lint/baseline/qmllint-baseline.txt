@@ -1,11 +1,14 @@
 # Justified pre-existing qmllint warnings baseline
 # Each entry below is a regex pattern preceded by a one-line explanation.
 
-# 1. Quickshell C++ module types (PanelWindow, Process, Loader QObject dynamic items, ScreenInfo) lack static QML typeinfo outside the quickshell runtime:
+# 1. Quickshell C++ module types (PanelWindow, Process, Loader QObject dynamic items, ScreenInfo, Polkit AuthFlow, Quickshell.I3) lack static QML typeinfo outside the quickshell runtime:
 \[uncreatable-type\]
 \[signal-handler-parameters\]
 \[missing-property\]
 \[incompatible-type\]
+polkit-agent\.module\.qml:.*Type "AuthFlow" of property "flow" not found.*\[unresolved-type\]
+sway-workspaces\.module\.qml:.*Warnings occurred while importing module "Quickshell\.I3": \[import\]
+Failed to import Quickshell\.I3\. Are your import paths set up properly\? \[import\]
 
 # 2. Omission of `pragma ComponentBehavior: Bound` is intentional (see AGENTS.md §9.2) to maintain compatibility with both Qt5 and Qt6 qmllint and preserve Repeater/ListView/Variants delegate outer-scope lookups:
 \[unqualified\]

@@ -68,12 +68,20 @@ for candidate in \
     "/usr/lib/qt6/bin/qmllint" \
     "/usr/lib64/qt6/bin/qmllint" \
     "$(command -v qmllint6 2>/dev/null || true)" \
-    "$(command -v qmllint 2>/dev/null || true)"; do
+    "$(command -v qmllint 2>/dev/null || true)" \
+    $(ls -d /nix/store/*-qtdeclarative-6*/bin/qmllint 2>/dev/null || true); do
     if [ -n "$candidate" ] && [ -x "$candidate" ]; then
         QMLLINT_BIN="$candidate"
         break
     fi
 done
+
+EXTRA_QML_IMPORTS=()
+if command -v quickshell >/dev/null 2>&1; then
+    while IFS= read -r qpath; do
+        [ -n "$qpath" ] && EXTRA_QML_IMPORTS+=(-I "$qpath")
+    done < <(strings "$(command -v quickshell)" 2>/dev/null | grep -E '^/nix/store/[^ ]+/lib/qt-6/qml$' || true)
+fi
 
 if [ -n "$QMLLINT_BIN" ]; then
     echo "==> [2/5] Running qmllint (${QMLLINT_BIN})"
@@ -83,7 +91,7 @@ if [ -n "$QMLLINT_BIN" ]; then
     QMLLINT_OUT="$(mktemp)"
     trap 'rm -f "$QMLLINT_OUT"' EXIT
 
-    if ! "$QMLLINT_BIN" -I themes -I src/app/components -I src/app/styles -I src/app/modules "${QML_FILES[@]}" >"$QMLLINT_OUT" 2>&1; then
+    if ! "$QMLLINT_BIN" "${EXTRA_QML_IMPORTS[@]}" -I themes -I src/app/components -I src/app/styles -I src/app/modules "${QML_FILES[@]}" >"$QMLLINT_OUT" 2>&1; then
         cat "$QMLLINT_OUT" >&2
         echo "ERROR: qmllint failed with syntax or compile errors." >&2
         exit 1
@@ -126,7 +134,8 @@ for candidate in \
     "/usr/lib/qt6/bin/qmlformat" \
     "/usr/lib64/qt6/bin/qmlformat" \
     "$(command -v qmlformat6 2>/dev/null || true)" \
-    "$(command -v qmlformat 2>/dev/null || true)"; do
+    "$(command -v qmlformat 2>/dev/null || true)" \
+    $(ls -d /nix/store/*-qtdeclarative-6*/bin/qmlformat 2>/dev/null || true); do
     if [ -n "$candidate" ] && [ -x "$candidate" ]; then
         QMLFORMAT_BIN="$candidate"
         break
